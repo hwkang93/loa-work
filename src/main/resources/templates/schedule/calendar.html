@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{layout/header :: header}"></div>
+    <div class="container-fluid">
+        <div class="row">
+            <div th:replace="~{layout/menu :: menu}"></div>
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+<body>
+    
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2"><i class="bi bi-calendar-event text-gold"></i> 일정 관리</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+                <div class="btn-group me-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-chevron-left"></i> 이전 주
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">
+                        오늘
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">
+                        다음 주 <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <button type="button" class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#addScheduleModal">
+                    <i class="bi bi-plus-circle"></i> 일정 추가
+                </button>
+            </div>
+        </div>
+
+        <!-- 주간 정보 -->
+        <div class="alert alert-primary mb-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <i class="bi bi-calendar-week"></i>
+                    <strong>현재 주:</strong> 2025년 12월 3주차 (12/17 ~ 12/23)
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>다음 초기화:</strong> 2025-12-24 (수) 06:00
+                </div>
+            </div>
+        </div>
+
+        <!-- 주간 캘린더 -->
+        <div class="card mb-4">
+            <div class="card-body p-0">
+                <div class="row g-0">
+                    <!-- 수요일 -->
+                    <div class="col calendar-day">
+                        <div class="calendar-day-header text-center p-2 bg-light">
+                            <div class="fw-bold">수요일</div>
+                            <div class="text-muted small">12/17</div>
+                        </div>
+                        <div class="p-2">
+                            <div class="calendar-event">
+                                <div class="fw-bold">캐릭터1</div>
+                                <div class="small">에기르 (노말)</div>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="checkbox" id="event1">
+                                    <label class="form-check-label small" for="event1">완료</label>
+                                </div>
+                            </div>
+                            <div class="calendar-event">
+                                <div class="fw-bold">캐릭터2</div>
+                                <div class="small">카멘 (노말)</div>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="checkbox" id="event2">
+                                    <label class="form-check-label small" for="event2">완료</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 목요일 -->
+                    <div class="col calendar-day">
+                        <div class="calendar-day-header text-center p-2 bg-light">
+                            <div class="fw-bold">목요일</div>
+                            <div class="text-muted small">12/18</div>
+                        </div>
+                        <div class="p-2">
+                            <div class="calendar-event completed">
+                                <div class="fw-bold">캐릭터1</div>
+                                <div class="small">일리아칸 (하드)</div>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="checkbox" id="event3" checked>
+                                    <label class="form-check-label small" for="event3">완료</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 금요일 -->
+                    <div class="col calendar-day">
+                        <div class="calendar-day-header text-center p-2 bg-light">
+                            <div class="fw-bold">금요일</div>
+                            <div class="text-muted small">12/19</div>
+                        </div>
+                        <div class="p-2">
+                            <div class="text-center text-muted small py-3">
+                                일정 없음
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 토요일 -->
+                    <div class="col calendar-day">
+                        <div class="calendar-day-header text-center p-2 bg-light">
+                            <div class="fw-bold">토요일</div>
+                            <div class="text-muted small">12/20</div>
+                        </div>
+                        <div class="p-2">
+                            <div class="calendar-event">
+                                <div class="fw-bold">캐릭터3</div>
+                                <div class="small">에기르 (하드)</div>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="checkbox" id="event4">
+                                    <label class="form-check-label small" for="event4">완료</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 일요일 -->
+                    <div class="col calendar-day">
+                        <div class="calendar-day-header text-center p-2 bg-light">
+                            <div class="fw-bold">일요일</div>
+                            <div class="text-muted small">12/21</div>
+                        </div>
+                        <div class="p-2">
+                            <div class="text-center text-muted small py-3">
+                                일정 없음
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 월요일 -->
+                    <div class="col calendar-day">
+                        <div class="calendar-day-header text-center p-2 bg-light">
+                            <div class="fw-bold">월요일</div>
+                            <div class="text-muted small">12/22</div>
+                        </div>
+                        <div class="p-2">
+                            <div class="text-center text-muted small py-3">
+                                일정 없음
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 화요일 -->
+                    <div class="col calendar-day">
+                        <div class="calendar-day-header text-center p-2 bg-light">
+                            <div class="fw-bold">화요일</div>
+                            <div class="text-muted small">12/23</div>
+                        </div>
+                        <div class="p-2">
+                            <div class="text-center text-muted small py-3">
+                                일정 없음
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 주간 진행 상황 -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-list-check"></i> 이번 주 진행 상황
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>완료된 레이드</span>
+                                <span class="text-gold fw-bold">1 / 18</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-gold" role="progressbar" style="width: 5.5%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>획득 골드</span>
+                                <span class="text-gold fw-bold">5,000G / 90,000G</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-gold" role="progressbar" style="width: 5.5%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-exclamation-triangle"></i> 미완료 레이드
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0">
+                                <strong>캐릭터1</strong> - 에기르 (노말) <span class="text-muted">• 수요일</span>
+                            </li>
+                            <li class="list-group-item px-0">
+                                <strong>캐릭터2</strong> - 카멘 (노말) <span class="text-muted">• 수요일</span>
+                            </li>
+                            <li class="list-group-item px-0">
+                                <strong>캐릭터3</strong> - 에기르 (하드) <span class="text-muted">• 토요일</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 일정 추가 모달 -->
+        <div class="modal fade" id="addScheduleModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="bi bi-plus-circle"></i> 레이드 일정 추가</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">캐릭터 선택</label>
+                                <select class="form-select">
+                                    <option selected>캐릭터를 선택하세요</option>
+                                    <option>캐릭터1 (Lv. 1640)</option>
+                                    <option>캐릭터2 (Lv. 1630)</option>
+                                    <option>캐릭터3 (Lv. 1620)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">레이드 슬롯</label>
+                                <select class="form-select">
+                                    <option selected>슬롯을 선택하세요</option>
+                                    <option>슬롯 1</option>
+                                    <option>슬롯 2</option>
+                                    <option>슬롯 3</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">레이드 선택</label>
+                                <select class="form-select">
+                                    <option selected>레이드를 선택하세요</option>
+                                    <option>에기르 (노말)</option>
+                                    <option>에기르 (하드)</option>
+                                    <option>카멘 (노말)</option>
+                                    <option>카멘 (하드)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">일정 날짜</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">시간 (선택)</label>
+                                <input type="time" class="form-control" value="20:00">
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+                        <button type="button" class="btn btn-gold">일정 추가</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

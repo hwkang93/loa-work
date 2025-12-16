@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <nav th:fragment="menu" id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+        <div class="position-sticky pt-3 sidebar-sticky">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#strings.equals(activeMenu, 'home')} ? 'active'"
+                       href="/" th:href="@{/}">
+                        <i class="bi bi-house-door"></i>
+                        <span class="ms-2">홈</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#strings.equals(activeMenu, 'character')} ? 'active'"
+                       href="/characters" th:href="@{/characters}">
+                        <i class="bi bi-people"></i>
+                        <span class="ms-2">캐릭터 관리</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#strings.equals(activeMenu, 'raid')} ? 'active'"
+                       href="/raids" th:href="@{/raids}">
+                        <i class="bi bi-list-ul"></i>
+                        <span class="ms-2">레이드 목록</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#strings.equals(activeMenu, 'calculator')} ? 'active'"
+                       href="/calculator" th:href="@{/calculator}">
+                        <i class="bi bi-calculator"></i>
+                        <span class="ms-2">레이드 계산기</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#strings.equals(activeMenu, 'schedule')} ? 'active'"
+                       href="/schedule" th:href="@{/schedule}">
+                        <i class="bi bi-calendar-event"></i>
+                        <span class="ms-2">일정 관리</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${#strings.equals(activeMenu, 'statistics')} ? 'active'"
+                       href="/statistics" th:href="@{/statistics}">
+                        <i class="bi bi-graph-up"></i>
+                        <span class="ms-2">통계</span>
+                    </a>
+                </li>
+            </ul>
+
+            <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted text-uppercase">
+                <span>정보</span>
+            </h6>
+            <ul class="nav flex-column mb-2">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="alert('매주 수요일 06:00 초기화')">
+                        <i class="bi bi-info-circle"></i>
+                        <span class="ms-2">주간 초기화</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</body>
+</html>

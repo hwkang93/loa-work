@@ -1,0 +1,265 @@
+/* 로스트아크 레이드 매니저 - 커스텀 스타일 */
+
+:root {
+    --primary-gold: #FFD700;
+    --secondary-blue: #1a237e;
+    --bg-light: #f8f9fa;
+    --accent-red: #f44336;
+    --success-green: #4caf50;
+    --text-dark: #212529;
+}
+
+body {
+    font-size: .875rem;
+    background-color: var(--bg-light);
+}
+
+/* Header */
+.navbar-brand {
+    background-color: var(--secondary-blue);
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .25);
+}
+
+.navbar-brand .bi-trophy-fill {
+    font-size: 1.2rem;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+}
+
+.sidebar-sticky {
+    height: calc(100vh - 48px);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.sidebar .nav-link {
+    font-weight: 500;
+    color: #333;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 215, 0, 0.1);
+    color: var(--secondary-blue);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-gold);
+    color: var(--secondary-blue);
+    font-weight: 700;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.1rem;
+}
+
+.sidebar-heading {
+    font-size: .75rem;
+}
+
+/* Main Content */
+.main-content {
+    padding-top: 48px;
+    min-height: 100vh;
+}
+
+/* Cards */
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    margin-bottom: 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.card-header {
+    background-color: var(--secondary-blue);
+    color: white;
+    font-weight: 600;
+    border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+/* Character Cards */
+.character-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.character-card.selected {
+    border: 2px solid var(--primary-gold);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+/* Raid Cards */
+.raid-card {
+    border-left: 4px solid var(--primary-gold);
+}
+
+.raid-card .badge {
+    font-size: 0.85rem;
+    padding: 0.35em 0.65em;
+}
+
+/* Calculator Cards */
+.calculator-character-card {
+    border: 2px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.calculator-character-card:hover {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0.25rem 0.5rem rgba(255, 215, 0, 0.3);
+}
+
+/* Schedule Calendar */
+.calendar-day {
+    min-height: 120px;
+    border: 1px solid #dee2e6;
+    padding: 0.5rem;
+}
+
+.calendar-day-header {
+    font-weight: 600;
+    color: var(--secondary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.calendar-event {
+    background-color: rgba(255, 215, 0, 0.2);
+    border-left: 3px solid var(--primary-gold);
+    padding: 0.25rem 0.5rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+    border-radius: 0.25rem;
+}
+
+.calendar-event.completed {
+    background-color: rgba(76, 175, 80, 0.2);
+    border-left-color: var(--success-green);
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* Statistics */
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-gold);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    text-transform: uppercase;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+}
+
+.btn-primary:hover {
+    background-color: #0d1642;
+    border-color: #0d1642;
+}
+
+.btn-gold {
+    background-color: var(--primary-gold);
+    border-color: var(--primary-gold);
+    color: var(--secondary-blue);
+    font-weight: 600;
+}
+
+.btn-gold:hover {
+    background-color: #e6c200;
+    border-color: #e6c200;
+    color: var(--secondary-blue);
+}
+
+/* Tables */
+.table {
+    background-color: white;
+}
+
+.table thead th {
+    background-color: var(--secondary-blue);
+    color: white;
+    border: none;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(255, 215, 0, 0.1);
+}
+
+/* Badges */
+.badge-gold {
+    background-color: var(--primary-gold);
+    color: var(--secondary-blue);
+}
+
+.badge-completed {
+    background-color: var(--success-green);
+}
+
+.badge-pending {
+    background-color: var(--accent-red);
+}
+
+/* Loading Spinner */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Utility Classes */
+.text-gold {
+    color: var(--primary-gold);
+}
+
+.bg-gold {
+    background-color: var(--primary-gold);
+}
+
+.border-gold {
+    border-color: var(--primary-gold) !important;
+}
+
+/* Responsive */
+@media (max-width: 767.98px) {
+    .sidebar {
+        position: static;
+        padding: 0;
+    }
+
+    .main-content {
+        padding-top: 1rem;
+    }
+}

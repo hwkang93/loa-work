@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{layout/header :: header}"></div>
+    <div class="container-fluid">
+        <div class="row">
+            <div th:replace="~{layout/menu :: menu}"></div>
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+<body>
+    
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2"><i class="bi bi-calculator text-gold"></i> 레이드 계산기</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+                <button type="button" class="btn btn-gold">
+                    <i class="bi bi-lightning-fill"></i> 자동 추천
+                </button>
+            </div>
+        </div>
+
+        <!-- 안내 -->
+        <div class="alert alert-info mb-4">
+            <i class="bi bi-info-circle-fill"></i>
+            <strong>안내:</strong> 각 캐릭터당 주간 최대 3개의 레이드를 선택할 수 있습니다. 자동 추천 버튼을 클릭하면 캐릭터 레벨에 맞는 최적의 레이드를 추천합니다.
+        </div>
+
+        <!-- 내 대표 캐릭터 -->
+        <h4 class="mb-3"><i class="bi bi-person-fill text-primary"></i> 내 대표 캐릭터</h4>
+        <div class="row mb-5">
+            <!-- 캐릭터 카드 1 -->
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card calculator-character-card">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span><strong>캐릭터1</strong></span>
+                            <span class="badge bg-light text-dark">Lv. 1640</span>
+                        </div>
+                        <small>버서커</small>
+                    </div>
+                    <div class="card-body">
+                        <!-- 레이드 슬롯 1 -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">슬롯 1</label>
+                            <select class="form-select form-select-sm">
+                                <option selected>레이드를 선택하세요</option>
+                                <option>에기르 (노말) - 4,500G</option>
+                                <option>에기르 (하드) - 6,000G</option>
+                                <option>카멘 (노말) - 5,500G</option>
+                                <option>카멘 (하드) - 7,500G</option>
+                            </select>
+                        </div>
+
+                        <!-- 레이드 슬롯 2 -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">슬롯 2</label>
+                            <select class="form-select form-select-sm">
+                                <option selected>레이드를 선택하세요</option>
+                                <option>에기르 (노말) - 4,500G</option>
+                                <option>에기르 (하드) - 6,000G</option>
+                                <option>카멘 (노말) - 5,500G</option>
+                                <option>카멘 (하드) - 7,500G</option>
+                            </select>
+                        </div>
+
+                        <!-- 레이드 슬롯 3 -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">슬롯 3</label>
+                            <select class="form-select form-select-sm">
+                                <option selected>레이드를 선택하세요</option>
+                                <option>에기르 (노말) - 4,500G</option>
+                                <option>에기르 (하드) - 6,000G</option>
+                                <option>카멘 (노말) - 5,500G</option>
+                                <option>카멘 (하드) - 7,500G</option>
+                            </select>
+                        </div>
+
+                        <!-- 합계 -->
+                        <div class="border-top pt-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong>예상 획득 골드:</strong>
+                                <span class="text-gold fw-bold fs-5">0G</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 캐릭터 카드 2 -->
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card calculator-character-card">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span><strong>캐릭터2</strong></span>
+                            <span class="badge bg-light text-dark">Lv. 1630</span>
+                        </div>
+                        <small>소서리스</small>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">슬롯 1</label>
+                            <select class="form-select form-select-sm">
+                                <option selected>레이드를 선택하세요</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">슬롯 2</label>
+                            <select class="form-select form-select-sm">
+                                <option selected>레이드를 선택하세요</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">슬롯 3</label>
+                            <select class="form-select form-select-sm">
+                                <option selected>레이드를 선택하세요</option>
+                            </select>
+                        </div>
+                        <div class="border-top pt-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong>예상 획득 골드:</strong>
+                                <span class="text-gold fw-bold fs-5">0G</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 더 많은 캐릭터 카드 (최대 6개) -->
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card calculator-character-card">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-person-plus text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3">대표 캐릭터를 선택하세요</p>
+                        <a href="/characters" class="btn btn-sm btn-outline-primary">캐릭터 관리 이동</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 짝꿍 대표 캐릭터 -->
+        <h4 class="mb-3"><i class="bi bi-people text-success"></i> 짝꿍 대표 캐릭터</h4>
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-people text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3">짝꿍 대표 캐릭터가 설정되지 않았습니다.</p>
+                        <a href="/characters" class="btn btn-sm btn-outline-primary">캐릭터 관리 이동</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 주간 총 예상 골드 -->
+        <div class="card bg-light">
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <h3 class="text-gold mb-0">0G</h3>
+                        <p class="text-muted mb-0">내 주간 예상 골드</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="text-success mb-0">0G</h3>
+                        <p class="text-muted mb-0">짝꿍 주간 예상 골드</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="text-primary mb-0">0G</h3>
+                        <p class="text-muted mb-0">합계 주간 예상 골드</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

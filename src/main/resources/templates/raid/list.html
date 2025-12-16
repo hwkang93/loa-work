@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{layout/header :: header}"></div>
+    <div class="container-fluid">
+        <div class="row">
+            <div th:replace="~{layout/menu :: menu}"></div>
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+<body>
+    
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2"><i class="bi bi-list-ul text-gold"></i> 레이드 목록</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+                <button type="button" class="btn btn-gold">
+                    <i class="bi bi-arrow-clockwise"></i> 구글 시트에서 새로고침
+                </button>
+            </div>
+        </div>
+
+        <!-- 필터 -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="레이드명 검색...">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select">
+                            <option selected>모든 난이도</option>
+                            <option>노말</option>
+                            <option>하드</option>
+                            <option>헬</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select">
+                            <option selected>활성화 상태</option>
+                            <option>활성화</option>
+                            <option>비활성화</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-secondary w-100">
+                            <i class="bi bi-x-circle"></i> 초기화
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 레이드 목록 테이블 -->
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>레이드명</th>
+                                <th>난이도</th>
+                                <th>최소 레벨</th>
+                                <th>최대 레벨</th>
+                                <th>골드 보상</th>
+                                <th>관문 수</th>
+                                <th>상태</th>
+                                <th>작업</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 샘플 데이터 -->
+                            <tr>
+                                <td><strong>에기르</strong></td>
+                                <td><span class="badge bg-primary">노말</span></td>
+                                <td>1610.00</td>
+                                <td>1620.00</td>
+                                <td class="text-gold fw-bold">4,500G</td>
+                                <td>3관문</td>
+                                <td><span class="badge badge-completed">활성화</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>에기르</strong></td>
+                                <td><span class="badge bg-danger">하드</span></td>
+                                <td>1630.00</td>
+                                <td>1640.00</td>
+                                <td class="text-gold fw-bold">6,000G</td>
+                                <td>3관문</td>
+                                <td><span class="badge badge-completed">활성화</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>카멘</strong></td>
+                                <td><span class="badge bg-primary">노말</span></td>
+                                <td>1630.00</td>
+                                <td>1640.00</td>
+                                <td class="text-gold fw-bold">5,500G</td>
+                                <td>4관문</td>
+                                <td><span class="badge badge-completed">활성화</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>카멘</strong></td>
+                                <td><span class="badge bg-danger">하드</span></td>
+                                <td>1640.00</td>
+                                <td>1650.00</td>
+                                <td class="text-gold fw-bold">7,500G</td>
+                                <td>4관문</td>
+                                <td><span class="badge badge-completed">활성화</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>일리아칸</strong></td>
+                                <td><span class="badge bg-primary">노말</span></td>
+                                <td>1600.00</td>
+                                <td>1610.00</td>
+                                <td class="text-gold fw-bold">4,000G</td>
+                                <td>3관문</td>
+                                <td><span class="badge badge-completed">활성화</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>일리아칸</strong></td>
+                                <td><span class="badge bg-danger">하드</span></td>
+                                <td>1620.00</td>
+                                <td>1630.00</td>
+                                <td class="text-gold fw-bold">5,000G</td>
+                                <td>3관문</td>
+                                <td><span class="badge badge-completed">활성화</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 통계 요약 -->
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">총 레이드 수</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="stat-value">62,000G</div>
+                        <div class="stat-label">전체 골드 보상 합계</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">활성화된 레이드</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>
