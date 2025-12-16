@@ -38,7 +38,7 @@ public class GoogleSheetsConfig {
      * Google Sheets API 클라이언트 Bean 생성
      */
     @Bean
-    public Sheets googleSheetsService() throws GeneralSecurityException, IOException {
+    public Sheets sheetsService() throws GeneralSecurityException, IOException {
         log.info("Initializing Google Sheets API client");
 
         final NetHttpTransport HTTP_TRANSPORT = GoogleNetHttpTransport.newTrustedTransport();
